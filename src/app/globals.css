@@ -1,0 +1,16 @@
+@import url("https://fonts.googleapis.com/css2?family=Jersey+10&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-background: #120c1f;
+  --color-foreground: #f0f0f0;
+  --color-purple: #24183d;
+  --font-lato: "Lato", sans-serif;
+  --font-jersey: "Jersey 10", sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+}
