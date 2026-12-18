@@ -1,16 +1,116 @@
-@import url("https://fonts.googleapis.com/css2?family=Jersey+10&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Jersey+10&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --color-background: #120c1f;
-  --color-foreground: #f0f0f0;
-  --color-purple: #24183d;
-  --font-lato: "Lato", sans-serif;
-  --font-jersey: "Jersey 10", sans-serif;
+      --color-bg: #120c1f;
+      --color-fg: #f0f0f0;
+      --color-purple: #24183d;
+      --color-purple-light: #3e2a5c;
+      --font-noto-sans: "Noto Sans", sans-serif;
+      --font-jersey: "Jersey 10", sans-serif;
 }
 
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
+      :root {
+            color-scheme: dark;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+            font-family: var(--font-jersey);
+      }
+}
+
+.navbar-link {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+}
+
+.navbar-label-active {
+      text-decoration-line: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3em;
+}
+
+.navbar-indicator {
+      display: inline-block;
+      width: 0;
+      margin-right: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition:
+            width 200ms ease-out,
+            margin-right 200ms ease-out,
+            opacity 180ms ease-out;
+}
+
+.navbar-link:hover .navbar-indicator,
+.navbar-link:focus-visible .navbar-indicator {
+      width: 0.75rem;
+      margin-right: 0.25rem;
+      opacity: 1;
+}
+
+.pixel-profile-frame {
+      clip-path: polygon(
+            12px 0,
+            calc(100% - 12px) 0,
+            calc(100% - 12px) 4px,
+            calc(100% - 8px) 4px,
+            calc(100% - 8px) 8px,
+            calc(100% - 4px) 8px,
+            calc(100% - 4px) 12px,
+            100% 12px,
+            100% calc(100% - 12px),
+            calc(100% - 4px) calc(100% - 12px),
+            calc(100% - 4px) calc(100% - 8px),
+            calc(100% - 8px) calc(100% - 8px),
+            calc(100% - 8px) calc(100% - 4px),
+            calc(100% - 12px) calc(100% - 4px),
+            calc(100% - 12px) 100%,
+            12px 100%,
+            12px calc(100% - 4px),
+            8px calc(100% - 4px),
+            8px calc(100% - 8px),
+            4px calc(100% - 8px),
+            4px calc(100% - 12px),
+            0 calc(100% - 12px),
+            0 12px,
+            4px 12px,
+            4px 8px,
+            8px 8px,
+            8px 4px,
+            12px 4px
+      );
+}
+
+.pixel-profile-image {
+      display: block;
+      clip-path: polygon(
+            8px 0,
+            calc(100% - 8px) 0,
+            calc(100% - 8px) 4px,
+            calc(100% - 4px) 4px,
+            calc(100% - 4px) 8px,
+            100% 8px,
+            100% calc(100% - 8px),
+            calc(100% - 4px) calc(100% - 8px),
+            calc(100% - 4px) calc(100% - 4px),
+            calc(100% - 8px) calc(100% - 4px),
+            calc(100% - 8px) 100%,
+            8px 100%,
+            8px calc(100% - 4px),
+            4px calc(100% - 4px),
+            4px calc(100% - 8px),
+            0 calc(100% - 8px),
+            0 8px,
+            4px 8px,
+            4px 4px,
+            8px 4px
+      );
 }
