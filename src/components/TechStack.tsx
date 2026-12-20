@@ -1,112 +1,133 @@
-import {
-      DiAws,
-      DiMongodb,
-      DiNodejs,
-      DiPostgresql,
-      DiPython,
-      DiReact,
-} from "react-icons/di";
-import {
-      SiBlender,
-      SiBurpsuite,
-      SiCisco,
-      SiFigma,
-      SiGithub,
-      SiJavascript,
-      SiKalilinux,
-      SiNextdotjs,
-      SiTailwindcss,
-      SiTypescript,
-      SiWireshark,
-} from "react-icons/si";
+import type { ReactNode } from "react";
 
-const specialties = [
-      "Full-Stack Development",
-      "AI/ML Development",
-      "DevOps",
-];
-
-const languages = [
-      { name: "Python", Icon: DiPython },
-      { name: "React", Icon: DiReact },
-      { name: "Next.js", Icon: SiNextdotjs },
-      { name: "TypeScript", Icon: SiTypescript },
-      { name: "JavaScript", Icon: SiJavascript },
-      { name: "Tailwind CSS", Icon: SiTailwindcss },
-      { name: "Node.js", Icon: DiNodejs },
-      { name: "PostgreSQL", Icon: DiPostgresql },
-      { name: "MongoDB", Icon: DiMongodb },
-];
-
-const tools = [
-      { name: "Kali Linux", Icon: SiKalilinux },
-      { name: "Burp Suite", Icon: SiBurpsuite },
-      { name: "Packet Tracer", Icon: SiCisco },
-      { name: "Wireshark", Icon: SiWireshark },
-      { name: "AWS", Icon: DiAws },
-      { name: "GitHub", Icon: SiGithub },
-      { name: "Figma", Icon: SiFigma },
-      { name: "Blender", Icon: SiBlender },
-];
+function Marquee({
+      children,
+      gapClassName = "gap-2",
+      reverse = false,
+}: {
+      children: ReactNode;
+      gapClassName?: string;
+      reverse?: boolean;
+}) {
+      return (
+            <div className="marquee-fade overflow-hidden">
+                  <div
+                        className={`marquee-track flex w-max ${reverse ? "marquee-track-reverse" : ""}`}
+                  >
+                        {[0, 1, 2].map((copy) => (
+                              <div
+                                    key={copy}
+                                    aria-hidden={copy === 0 ? undefined : true}
+                                    className={`marquee-group flex shrink-0 items-center ${gapClassName} pr-10`}
+                              >
+                                    {children}
+                              </div>
+                        ))}
+                  </div>
+            </div>
+      );
+}
 
 export default function TechStack() {
       return (
-            <section className="mt-10 w-full">
-                  <h2 className="mb-4 text-3xl md:text-4xl">Tech Stack</h2>
+            <section className="flex flex-col w-full min-w-[700px]">
+                  <h2 className="mt-16">Languages</h2>
+                  <Marquee gapClassName="gap-15">
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                              className="w-[90px]"
+                              alt="Python"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                              className="w-[90px]"
+                              alt="React"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
+                              className="w-[90px]"
+                              alt="Next.js"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+                              className="w-[90px]"
+                              alt="TypeScript"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
+                              className="w-[90px]"
+                              alt="Node.js"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg"
+                              className="w-[90px]"
+                              alt="PostgreSQL"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg"
+                              className="w-[90px]"
+                              alt="MySQL"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+                              className="w-[90px]"
+                              alt="MongoDB"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                              className="w-[90px]"
+                              alt="Tailwind CSS"
+                        />
+                  </Marquee>
 
-                  <div className="grid gap-4">
-                        <div className="rounded-2xl bg-purple p-5">
-                              <h3 className="mb-3 text-xl text-white/80">Specialties</h3>
-                              <div className="flex flex-wrap gap-2">
-                                    {specialties.map((specialty) => (
-                                          <span
-                                                key={specialty}
-                                                className="rounded-full bg-purple-light px-4 py-2 text-sm"
-                                          >
-                                                {specialty}
-                                          </span>
-                                    ))}
-                              </div>
-                        </div>
-
-                        <div className="rounded-2xl bg-purple p-5">
-                              <h3 className="mb-4 text-xl text-white/80">Languages</h3>
-                              <div className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-9">
-                                    {languages.map(({ name, Icon }) => (
-                                          <div
-                                                key={name}
-                                                className="group flex min-h-20 flex-col items-center justify-center gap-2 text-center"
-                                                title={name}
-                                          >
-                                                <Icon
-                                                      aria-label={name}
-                                                      className="h-9 w-9 transition-transform group-hover:-translate-y-1"
-                                                />
-                                                <span className="text-xs">{name}</span>
-                                          </div>
-                                    ))}
-                              </div>
-                        </div>
-
-                        <div className="rounded-2xl bg-purple p-5">
-                              <h3 className="mb-4 text-xl text-white/80">Tools</h3>
-                              <div className="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-6 md:grid-cols-8">
-                                    {tools.map(({ name, Icon }) => (
-                                          <div
-                                                key={name}
-                                                className="group flex min-h-20 flex-col items-center justify-center gap-2 text-center"
-                                                title={name}
-                                          >
-                                                <Icon
-                                                      aria-label={name}
-                                                      className="h-9 w-9 transition-transform group-hover:-translate-y-1"
-                                                />
-                                                <span className="text-xs">{name}</span>
-                                          </div>
-                                    ))}
-                              </div>
-                        </div>
-                  </div>
+                  <h2 className="mt-16">Softwares & Tools</h2>
+                  <Marquee gapClassName="gap-15" reverse>
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain.svg"
+                              className="w-[90px]"
+                              alt="Amazon Web Services"
+                        />
+                        <img
+                              src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/github-white-icon.png"
+                              className="w-[85px] h-[85px]"
+                              alt="GitHub"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg"
+                              className="w-[90px]"
+                              alt="Jira"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/claudecode/claudecode-original.svg"
+                              className="w-[90px]"
+                              alt="Claude Code"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kalilinux/kalilinux-original.svg"
+                              className="w-[90px]"
+                              alt="Kali Linux"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/burpsuite/burpsuite-original.svg"
+                              className="w-[90px]"
+                              alt="Burp Suite"
+                        />
+                        <img
+                              src="https://img.utdstc.com/icon/3c9/4ad/3c94adae7a0cb3ecc5d94d0bc68cc1e3100754ec58d905936c2f0c2742843c98:600"
+                              className="w-[90px]"
+                              alt="Wireshark"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg"
+                              className="w-[90px]"
+                              alt="Figma"
+                        />
+                        <img
+                              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg"
+                              className="w-[90px]"
+                              alt="Blender"
+                        />
+                  </Marquee>
             </section>
       );
 }

@@ -1,10 +1,15 @@
-export default function PixelCircle() {
+type PixelCircleProps = {
+      position: string;
+      color: string;
+};
+
+export default function PixelCircle({ position, color }: PixelCircleProps) {
       return (
             <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-0 overflow-hidden lg:fixed"
+                  className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
             >
-                  <div className="absolute right-0 top-0 translate-x-1/4 -translate-y-1/2 2xl:right-[calc((100vw-1900px)/2)]">
+                  <div className={position}>
                         <svg
                               width="950"
                               height="950"
@@ -12,21 +17,26 @@ export default function PixelCircle() {
                               shapeRendering="crispEdges"
                         >
                               {Array.from({ length: 64 }, (_, y) =>
-                                    Array.from({ length: 64 }, (_, x) => {
-                                          const dx = x - 31.5;
-                                          const dy = y - 31.5;
+                                    Array.from(
+                                          {
+                                                length: 64,
+                                          },
+                                          (_, x) => {
+                                                const dx = x - 31.5;
+                                                const dy = y - 31.5;
 
-                                          return dx * dx + dy * dy <= 1024 ? (
-                                                <rect
-                                                      key={`${x}-${y}`}
-                                                      x={x}
-                                                      y={y}
-                                                      width="1"
-                                                      height="1"
-                                                      fill="var(--color-purple-light)"
-                                                />
-                                          ) : null;
-                                    }),
+                                                return dx * dx + dy * dy <= 1024 ? (
+                                                      <rect
+                                                            key={`${x}-${y}`}
+                                                            x={x}
+                                                            y={y}
+                                                            width="1"
+                                                            height="1"
+                                                            fill={color}
+                                                      />
+                                                ) : null;
+                                          },
+                                    ),
                               )}
                         </svg>
                   </div>

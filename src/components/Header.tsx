@@ -44,14 +44,14 @@ export default function Header({ compact = false }: { compact?: boolean }) {
                   className={
                         compact
                               ? "mx-0 my-8 w-full text-right"
-                              : "mx-0 my-8 mb-8 w-full text-right lg:my-0 lg:flex lg:h-[400px] lg:w-full lg:flex-col lg:justify-center"
+                              : "mx-0 my-8 mt-8 min-w-0 w-full text-right lg:my-0 lg:flex lg:h-[200px] lg:mt-20 lg:w-full lg:flex-col lg:justify-center"
                   }
             >
                   <h1
                         className={
                               compact
                                     ? "m-0 font-jersey text-[clamp(3.5rem,18vw,6.5rem)] font-normal leading-[0.7]"
-                                    : "m-0 font-jersey text-[clamp(3.5rem,18vw,6.5rem)] font-normal leading-[0.7] lg:text-[clamp(7rem,12vw,9.5rem)]"
+                                    : "m-0 min-w-0 break-words text-balance font-jersey text-[clamp(3.5rem,18vw,6.5rem)] font-normal leading-[0.7] lg:text-[clamp(5.5rem,7vw,8.5rem)]"
                         }
                   >
                         Sofia Mikaela Francisco
@@ -60,7 +60,7 @@ export default function Header({ compact = false }: { compact?: boolean }) {
                         className={
                               compact
                                     ? "mt-4 inline-block align-top text-lg leading-none text-white no-underline md:mt-0 md:text-2xl"
-                                    : "mt-4 inline-block align-top text-xl leading-none text-white no-underline md:mt-0 md:text-2xl lg:text-4xl"
+                                    : "mt-4 block w-full max-w-full break-words text-balance align-top text-lg leading-none text-white no-underline md:mt-0 md:text-xl lg:text-3xl"
                         }
                   >
                         <span className="inline-block text-inherit after:ml-[0.1em] after:inline-block after:text-white after:content-[':']">

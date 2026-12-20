@@ -13,6 +13,7 @@
 @layer base {
       :root {
             color-scheme: dark;
+            font-size: large;
       }
 
       h1,
@@ -21,28 +22,24 @@
       h4,
       h5,
       h6 {
-            font-family: var(--font-jersey);
+            @apply font-jersey;
+      }
+
+      h2 {
+            @apply mb-2 text-[2.25rem] md:text-5xl;
       }
 }
 
 .navbar-link {
-      display: inline-flex;
-      align-items: center;
-      white-space: nowrap;
+      @apply inline-flex items-center whitespace-nowrap;
 }
 
 .navbar-label-active {
-      text-decoration-line: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.3em;
+      @apply underline decoration-2 underline-offset-[0.3em];
 }
 
 .navbar-indicator {
-      display: inline-block;
-      width: 0;
-      margin-right: 0;
-      overflow: hidden;
-      opacity: 0;
+      @apply inline-block w-0 mr-0 overflow-hidden opacity-0;
       transition:
             width 200ms ease-out,
             margin-right 200ms ease-out,
@@ -51,9 +48,67 @@
 
 .navbar-link:hover .navbar-indicator,
 .navbar-link:focus-visible .navbar-indicator {
-      width: 0.75rem;
-      margin-right: 0.25rem;
-      opacity: 1;
+      @apply w-3 mr-1 opacity-100;
+}
+
+.pixel-border {
+      @apply border-2 border-white px-4 py-2;
+      box-shadow:
+            4px 0 0 0 #fff,
+            -4px 0 0 0 #fff,
+            0 4px 0 0 #fff,
+            0 -4px 0 0 #fff;
+      clip-path: polygon(
+            4px 0,
+            calc(100% - 4px) 0,
+            100% 4px,
+            100% calc(100% - 4px),
+            calc(100% - 4px) 100%,
+            4px 100%,
+            0 calc(100% - 4px),
+            0 4px
+      );
+}
+
+.marquee-fade {
+      -webkit-mask-image: linear-gradient(
+            to right,
+            transparent,
+            #000 48px,
+            #000 calc(100% - 48px),
+            transparent
+      );
+      mask-image: linear-gradient(
+            to right,
+            transparent,
+            #000 48px,
+            #000 calc(100% - 48px),
+            transparent
+      );
+}
+
+.marquee-track {
+      animation: marquee 24s linear infinite;
+}
+
+.marquee-track:hover {
+      animation-play-state: paused;
+}
+
+.marquee-track-reverse {
+      animation-direction: reverse;
+}
+
+@keyframes marquee {
+      to {
+            transform: translateX(-33.333333%);
+      }
+}
+
+@media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+            animation: none;
+      }
 }
 
 .pixel-profile-frame {
@@ -90,7 +145,7 @@
 }
 
 .pixel-profile-image {
-      display: block;
+      @apply block;
       clip-path: polygon(
             8px 0,
             calc(100% - 8px) 0,

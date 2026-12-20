@@ -9,7 +9,18 @@ type TitleDescriptionData = {
       href?: string;
 };
 
-export default function TitleDescription() {
+type TitleDescriptionProps = {
+      titleKey: string;
+      descriptionKey: string;
+      hrefKey?: string;
+};
+
+function TitleDescriptionVariant({
+      titleKey,
+      descriptionKey,
+      hrefKey,
+      headingLevel,
+}: TitleDescriptionProps & { headingLevel: "h1" | "h2" }) {
       const [content, setContent] = useState<TitleDescriptionData | null>(null);
 
       useEffect(() => {
@@ -19,24 +30,50 @@ export default function TitleDescription() {
                         throw new Error(`Unable to load title and description: ${response.status}`);
                   }
 
-                  const data: TitleDescriptionData = await response.json();
-                  setContent(data);
+                  const data: Record<string, unknown> = await response.json();
+                  const title = data[titleKey];
+                  const description = data[descriptionKey];
+                  const href = hrefKey ? data[hrefKey] : undefined;
+
+                  if (
+                        typeof title !== "string" ||
+                        !Array.isArray(description) ||
+                        !description.every((line) => typeof line === "string") ||
+                        (href !== undefined && typeof href !== "string")
+                  ) {
+                        throw new Error(
+                              `Missing or invalid title and description data for "${titleKey}" and "${descriptionKey}"`,
+                        );
+                  }
+
+                  setContent({
+                        title,
+                        description: description as string[],
+                        href: typeof href === "string" ? href : undefined,
+                  });
             }
 
             fetchContent().catch((error) => {
                   console.error(error);
             });
-      }, []);
+      }, [titleKey, descriptionKey, hrefKey]);
 
       if (!content) {
             return null;
       }
 
+      const Heading = headingLevel;
+
       return (
-            <section className="text-xl mb-10">
-                  <h2 className="text-4xl md:text-5xl mb-2">
+            <section
+                  className={headingLevel === "h1" ? "my-10 text-2xl xl:text-3xl" : "my-10 text-xl"}
+            >
+                  <Heading className={headingLevel === "h1" ? "text-5xl md:text-6xl" : undefined}>
                         {content.href ? (
-                              <a href={content.href} className="group inline-flex items-center gap-2">
+                              <a
+                                    href={content.href}
+                                    className="group inline-flex items-center gap-2"
+                              >
                                     <span>{content.title}</span>
                                     <HiLink
                                           aria-hidden="true"
@@ -46,7 +83,7 @@ export default function TitleDescription() {
                         ) : (
                               content.title
                         )}
-                  </h2>
+                  </Heading>
                   <p className="mb-4">
                         {content.description.map((line, index) => (
                               <span key={index} className="block mb-2">
@@ -56,4 +93,12 @@ export default function TitleDescription() {
                   </p>
             </section>
       );
+}
+
+export default function TitleDescription(props: TitleDescriptionProps) {
+      return <TitleDescriptionVariant {...props} headingLevel="h2" />;
+}
+
+export function TitleDescriptionH1(props: TitleDescriptionProps) {
+      return <TitleDescriptionVariant {...props} headingLevel="h1" />;
 }
